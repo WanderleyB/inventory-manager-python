@@ -34,21 +34,24 @@ def listar_pecas():
 def cadastrar_nova_peca():
     while True:
         codigo_nova_peca = input('Codigo da peça: ')
-        descricao_nova_peca = input('Descrição da peça: ')
-        quantidade_nova_peca = int(input('Quantidade de peça: '))
+        if codigo_existe(codigo_nova_peca):
+            print(f'Já existe uma peça com o codigo {codigo_nova_peca}')
+        else:
+            break
 
-        codigo_existe()
+    descricao_nova_peca = input('Descrição da peça: ')
+    quantidade_nova_peca = int(input('Quantidade de peça: '))
 
-        nova_peca = {
-            "descricao": descricao_nova_peca,
-            "quantidade": quantidade_nova_peca,
-            "codigo": codigo_nova_peca
-        }
+    nova_peca = {
+        "descricao": descricao_nova_peca,
+        "quantidade": quantidade_nova_peca,
+        "codigo": codigo_nova_peca
+    }
 
-        pecas.append(nova_peca)
+    pecas.append(nova_peca)
 
-        print(f'Peça {codigo_nova_peca} cadastrada com sucesso!')
-        voltar_ao_menu_principal()
+    print(f'Peça {codigo_nova_peca} cadastrada com sucesso!')
+    voltar_ao_menu_principal()
 
 
 def consultar_peca():
@@ -115,6 +118,5 @@ def main():
     escolher_opcao()
 
 
-
 if __name__ == '__main__':
-   main()
+    main()
