@@ -33,7 +33,7 @@ def listar_pecas():
 
 def cadastrar_nova_peca():
     while True:
-        codigo_nova_peca = input('Codigo da peça: ')
+        codigo_nova_peca = input('Codigo da peça: ').strip().upper()
         if codigo_existe(codigo_nova_peca):
             print(f'Já existe uma peça com o codigo {codigo_nova_peca}')
         else:
@@ -60,7 +60,7 @@ def consultar_peca():
         voltar_ao_menu_principal()
         return
     else:
-        peca_consultado = input("Codigo da peça que deseja consultar: ")
+        peca_consultado = input("Codigo da peça que deseja consultar: ").strip().upper()
 
         for peca in pecas:
             codigo_peca = peca["codigo"]
